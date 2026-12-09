@@ -1,0 +1,22 @@
+# Fluent case/data and solver output (too large for Git)
+*.cas
+*.dat
+*.cas.h5
+*.dat.h5
+*.cas.gz
+*.dat.gz
+*.msh
+*.msh.h5
+*.trn
+*.out
+*_files/
+*.wbpj.lock
+*.backup
+
+# Python
+__pycache__/
+.ipynb_checkpoints/
+
+# OS
+.DS_Store
+Thumbs.db
