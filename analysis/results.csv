@@ -1,0 +1,5 @@
+design,copper_layers,k_in_W_mK,k_thru_W_mK,max_chip_temp_K,max_chip_temp_C,iterations,heat_generated_half_W,heat_out_outlet_W,energy_imbalance_percent,elements,notes
+A,0,0.3,0.3,558.52,285.37,110,1.5,1.499977,0.0016,783479,"converged; monitor flat <0.01 K over last ~25 iterations"
+B,1,9.07,0.307,,,,1.5,,,783479,
+C,2,17.83,0.314,,,,1.5,,,783479,
+D,4,35.36,0.329,,,,1.5,,,783479,
