@@ -33,49 +33,30 @@ Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall,
 
 ## Results
 
+### Part 1: copper layers (complete)
+
+| Design | Copper layers | Max chip temperature | Drop vs previous | 85 °C limit | Heat leaving through board |
+|---|---|---|---|---|---|
+| A | 0 | 285.4 °C | – | Fails | – |
+| B | 1 | 116.3 °C | −169.1 °C | Fails (+31.3 °C) | 85% |
+| C | 2 | 98.0 °C | −18.3 °C | Fails (+13.0 °C) | 88% |
+| D | 4 | 84.9 °C | −13.1 °C | Meets by 0.09 °C | 90% |
+
+All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-balance errors of 0.0016–0.0033%.
+
+**Findings so far**
+- At least 4 copper layers are needed to keep the chip at or below 85 °C, and even then there is no safety margin.
+- Strong diminishing returns: the first layer removes 169 °C, the next three together only 31 °C. Once the board spreads heat well, convection to the air becomes the limit.
+- The hand (annular-fin) model gets less accurate as copper is added (CFD/hand temperature-rise ratio 1.22 → 2.24), because the heat-spreading length grows past the 25 mm distance from the chip to the board's side edges.
+- Copper alone reaches the limit only just, which motivates the fin study (Part 2).
+
+### Part 2: fins and combined design
+
 | Design | Max chip temperature | Status |
 |---|---|---|
-| A (0 layers) | 285.4 °C | Converged, energy balance error 0.0016% |
-| B–I | – | In progress |
+| E–I | – | In progress |
 
-_Coming soon: chip temperature vs. copper layers, fin comparison, temperature contours, validation table._
-
-## Repository layout
-
-```
-docs/       report, poster, problem statement
-analysis/   hand calculations and plotting scripts, results table
-figures/    images used in this README
-fluent/     geometry and solver setup notes (case/data files not stored)
-```
-
-## Tools
-
-ANSYS Student (Fluent, Meshing, DesignModeler/SpaceClaim), Python
-# Cooling a Motor-Driver Chip Through Its PCB: How Many Copper Layers?
-
-> 🚧 Work in progress: MENG3501 (Thermal-Fluid Sciences) final project, ADA University, Fall 2026.
-
-A 3 W motor-driver chip has no heat sink. It sends its heat into the printed circuit board, which spreads it and loses it to an air stream on both faces. This project uses ANSYS Fluent to find **the fewest 1 oz copper layers that keep the chip below 85 °C**, and explains **why adding more copper eventually stops helping**. Every Fluent result is checked against hand calculations.
-
-## Design cases
-
-| Design | Copper layers | Board |
-|---|---|---|
-| A | 0 | Bare FR-4 |
-| B | 1 | Copper pour on the chip side |
-| C | 2 | Pours on both faces |
-| D | 4 | Four-layer board with two inner planes |
-
-## Method
-
-- **Geometry:** 10 × 10 × 1 mm silicon chip (3 W) on an 80 × 60 × 1.6 mm board, in a 250 × 100 × 50 mm air duct
-- **CFD:** ANSYS Fluent, 3D, steady, laminar, conjugate heat transfer; the board is modelled as one solid with orthotropic (direction-dependent) thermal conductivity
-- **Hand calculations:** layer conductivities (parallel and series), laminar flat-plate h, board treated as an annular fin, chip-to-air thermal resistance, boundary-layer thickness
-
-## Results
-
-_Coming soon: chip temperature vs. copper layers, temperature contours, validation table._
+Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
 ## Repository layout
 
