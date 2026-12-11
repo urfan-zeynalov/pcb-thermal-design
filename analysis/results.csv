@@ -1,8 +1,8 @@
 design,description,copper_layers,k_in_W_mK,k_thru_W_mK,max_chip_temp_K,max_chip_temp_C,iterations,heat_generated_half_W,heat_out_outlet_W,energy_imbalance_percent,elements,notes
 A,bare FR-4,0,0.3,0.3,558.52,285.37,110,1.5,1.499977,0.0016,783479,"converged; monitor flat <0.01 K over last ~25 iterations"
-B,1 copper layer,1,9.07,0.307,,,,1.5,,,783479,
-C,2 copper layers,2,17.83,0.314,,,,1.5,,,783479,
-D,4 copper layers,4,35.36,0.329,,,,1.5,,,783479,
+B,1 copper layer,1,9.07,0.307,389.41,116.26,110,1.5,1.499976,0.0016,783479,"converged; 1.277 W (85%) leaves through board, 0.223 W (15%) from chip surfaces"
+C,2 copper layers,2,17.83,0.314,371.11,97.96,110,1.5,1.499976,0.0016,783479,"converged; 1.322 W (88%) leaves through board, 0.178 W (12%) from chip surfaces"
+D,4 copper layers,4,35.36,0.329,358.06,84.91,110,1.5,1.499950,0.0033,783479,"converged; meets 85 C by 0.09 C (no margin); 1.355 W (90%) through board, 0.145 W (10%) from chip"
 E,straight rectangular fins on bare board,0,0.3,0.3,,,,1.5,,,,
 F,straight triangular fins on bare board,0,0.3,0.3,,,,1.5,,,,
 G,cylindrical pin fins on bare board,0,0.3,0.3,,,,1.5,,,,
