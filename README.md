@@ -19,7 +19,7 @@ A 3 W motor-driver chip has no heat sink of its own. It sends its heat into the 
 | E | Straight rectangular fins | 3 fins, 0.71 mm thick, on bare FR-4 |
 | F | Straight triangular fins | 3 fins, 1.41 mm at the base, on bare FR-4 |
 | G | Cylindrical pin fins | 9 pins, 1.73 mm diameter, on bare FR-4 |
-| H | Conical pin fins | 9 cones, 3.0 mm base diameter, on bare FR-4 |
+| H | Conical pin fins | 9 blunt cones, 2.9 mm base / 0.2 mm tip diameter, on bare FR-4 |
 | I | Combined | Chosen copper board with the best fin |
 
 Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall, and all use the same total fin volume (about 212 mm³).
@@ -50,11 +50,30 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 - The hand (annular-fin) model gets less accurate as copper is added (CFD/hand temperature-rise ratio 1.22 → 2.24), because the heat-spreading length grows past the 25 mm distance from the chip to the board's side edges.
 - Copper alone reaches the limit only just, which motivates the fin study (Part 2).
 
-### Part 2: fins and combined design
+### Part 2: fin shape (bare FR-4 board, equal aluminium volume)
 
-| Design | Max chip temperature | Status |
-|---|---|---|
-| E–I | – | In progress |
+| Design | Fin shape | Max chip temperature | 85 °C limit | Heat into heat sink |
+|---|---|---|---|---|
+| G | Cylindrical pins | **94.1 °C** | Fails (+9.1 °C) | 82% |
+| E | Straight rectangular | 94.9 °C | Fails (+9.9 °C) | 82% |
+| F | Straight triangular | 96.5 °C | Fails (+11.5 °C) | 82% |
+| H | Conical pins | 111.3 °C | Fails (+26.3 °C) | 77% |
+
+All four heat sinks hold the same aluminium volume (about 156 mm³ in the half model). Energy-balance errors are 0.001–0.03%.
+
+**Findings so far**
+- A 10 mm aluminium heat sink on a bare FR-4 board (E, 94.9 °C) beats a 2-layer copper board without fins (C, 98.0 °C). Fins take the heat straight from the chip into the air: 82% of it goes through the heat sink, so the poor board barely matters.
+- Pin fins (G) perform best. Air flows around every side of each pin and the boundary layer restarts on each one.
+- Tapered fins lose here. The fins are short aluminium and already close to 100% efficient, so tapering removes surface without improving efficiency (F). The wide cone bases also leave gaps of only about 0.4 mm, so the hottest part of each cone sits in nearly still air (H).
+- No fin alone reaches 85 °C, which motivates the combined design.
+
+Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay within the 1M-cell licence limit; all other designs used 1.2 and 3.0 mm.
+
+### Part 3: combined design
+
+| Design | Configuration | Max chip temperature | Status |
+|---|---|---|---|
+| I | 4 copper layers + pin fins | – | In progress |
 
 Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
