@@ -7,4 +7,5 @@ E,straight rectangular fins on bare board,0,0.3,0.3,368.03,94.88,116,1.5,1.49998
 F,straight triangular fins on bare board,0,0.3,0.3,369.61,96.46,107,1.5,1.499732,0.018,962227,"converged; 1.226 W (82%) into heat sink, 0.228 W (15%) into board, 0.045 W (3%) from chip sides"
 G,cylindrical pin fins on bare board,0,0.3,0.3,367.23,94.08,148,1.5,1.500152,0.010,1012872,"converged; 1.226 W (82%) into heat sink, 0.225 W (15%) into board, 0.049 W (3%) from chip sides"
 H,conical pin fins on bare board,0,0.3,0.3,384.48,111.33,155,1.5,1.499600,0.027,984919,"converged; blunt cones (base r 1.4475 mm, tip r 0.1 mm); growth rate 1.35 and 3.5 mm global size for cell limit; 1.162 W (77%) into heat sink, 0.282 W (19%) into board, 0.056 W (4%) chip sides"
-I,4 copper layers + cylindrical pin fins,4,35.36,0.329,,,,1.5,,,1012872,
+I,4 copper layers + cylindrical pin fins (best performance),4,35.36,0.329,334.27,61.12,148,1.5,,,1012872,"converged; meets 85 C with 23.9 C margin; predicted 61.6 C by adding conductances"
+J,1 copper layer + cylindrical pin fins (best cost),1,9.07,0.307,343.96,70.81,148,1.5,1.500089,0.0059,1012872,"converged; meets 85 C with 14.2 C margin; 0.811 W (54%) into heat sink, 0.655 W (44%) into board, 0.034 W (2%) chip sides; predicted 71.3 C by adding conductances"
