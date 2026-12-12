@@ -6,7 +6,7 @@ A 3 W motor-driver chip has no heat sink of its own. It sends its heat into the 
 
 1. **Copper layers:** what is the fewest 1 oz copper layers that keeps the chip below 85 °C, and why does adding more copper eventually stop helping?
 2. **Fin shape:** for the same volume of fin material, which fin geometry removes the most heat, and why?
-3. **Final:** is it better to add copper layers, fins, or both?
+3. **Final:** is it better to add copper layers, fins, or both, and what is the cheapest design that passes?
 
 ## Design cases
 
@@ -20,7 +20,8 @@ A 3 W motor-driver chip has no heat sink of its own. It sends its heat into the 
 | F | Straight triangular fins | 3 fins, 1.41 mm at the base, on bare FR-4 |
 | G | Cylindrical pin fins | 9 pins, 1.73 mm diameter, on bare FR-4 |
 | H | Conical pin fins | 9 blunt cones, 2.9 mm base / 0.2 mm tip diameter, on bare FR-4 |
-| I | Combined | Chosen copper board with the best fin |
+| I | Combined (best performance) | 4 copper layers + pin fins (G) |
+| J | Combined (best cost) | 1 copper layer + pin fins (G) |
 
 Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall, and all use the same total fin volume (about 212 mm³).
 
@@ -69,11 +70,17 @@ All four heat sinks hold the same aluminium volume (about 156 mm³ in the half m
 
 Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay within the 1M-cell licence limit; all other designs used 1.2 and 3.0 mm.
 
-### Part 3: combined design
+### Part 3: combined designs (copper board + pin fins)
 
-| Design | Configuration | Max chip temperature | Status |
-|---|---|---|---|
-| I | 4 copper layers + pin fins | – | In progress |
+| Design | Configuration | Max chip temperature | Margin to 85 °C | Heat into heat sink / board |
+|---|---|---|---|---|
+| I (best performance) | 4 copper layers + pin fins | **61.1 °C** | 23.9 °C | – |
+| J (best cost) | 1 copper layer + pin fins | **70.8 °C** | 14.2 °C | 54% / 44% |
+
+**Findings**
+- Copper alone (D) only just reaches the limit and fins alone (G) miss it. Together they give a real safety margin.
+- The copper and the fins work through two nearly independent heat paths, sideways through the board and up through the heat sink. Adding their thermal conductances predicted I and J to within 0.5 °C before the runs.
+- Best engineering answer: a small aluminium pin-fin heat sink lets a cheap 1-layer board replace a 4-layer one and still keep a 14 °C margin. The extra three copper layers buy only about 10 °C more.
 
 Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
