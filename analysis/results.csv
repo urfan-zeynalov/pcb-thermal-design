@@ -1,11 +1,11 @@
-design,description,copper_layers,k_in_W_mK,k_thru_W_mK,max_chip_temp_K,max_chip_temp_C,iterations,heat_generated_half_W,heat_out_outlet_W,energy_imbalance_percent,elements,notes
-A,bare FR-4,0,0.3,0.3,558.52,285.37,110,1.5,1.499977,0.0016,783479,"converged; monitor flat <0.01 K over last ~25 iterations"
-B,1 copper layer,1,9.07,0.307,389.41,116.26,110,1.5,1.499976,0.0016,783479,"converged; 1.277 W (85%) leaves through board, 0.223 W (15%) from chip surfaces"
-C,2 copper layers,2,17.83,0.314,371.11,97.96,110,1.5,1.499976,0.0016,783479,"converged; 1.322 W (88%) leaves through board, 0.178 W (12%) from chip surfaces"
-D,4 copper layers,4,35.36,0.329,358.06,84.91,110,1.5,1.499950,0.0033,783479,"converged; meets 85 C by 0.09 C (no margin); 1.355 W (90%) through board, 0.145 W (10%) from chip"
-E,straight rectangular fins on bare board,0,0.3,0.3,368.03,94.88,116,1.5,1.499983,0.0011,957426,"converged; 1.234 W (82%) into heat sink, 0.222 W (15%) into board, 0.044 W (3%) from chip sides"
-F,straight triangular fins on bare board,0,0.3,0.3,369.61,96.46,107,1.5,1.499732,0.018,962227,"converged; 1.226 W (82%) into heat sink, 0.228 W (15%) into board, 0.045 W (3%) from chip sides"
-G,cylindrical pin fins on bare board,0,0.3,0.3,367.23,94.08,148,1.5,1.500152,0.010,1012872,"converged; 1.226 W (82%) into heat sink, 0.225 W (15%) into board, 0.049 W (3%) from chip sides"
-H,conical pin fins on bare board,0,0.3,0.3,384.48,111.33,155,1.5,1.499600,0.027,984919,"converged; blunt cones (base r 1.4475 mm, tip r 0.1 mm); growth rate 1.35 and 3.5 mm global size for cell limit; 1.162 W (77%) into heat sink, 0.282 W (19%) into board, 0.056 W (4%) chip sides"
-I,4 copper layers + cylindrical pin fins (best performance),4,35.36,0.329,334.27,61.12,148,1.5,,,1012872,"converged; meets 85 C with 23.9 C margin; predicted 61.6 C by adding conductances"
-J,1 copper layer + cylindrical pin fins (best cost),1,9.07,0.307,343.96,70.81,148,1.5,1.500089,0.0059,1012872,"converged; meets 85 C with 14.2 C margin; 0.811 W (54%) into heat sink, 0.655 W (44%) into board, 0.034 W (2%) chip sides; predicted 71.3 C by adding conductances"
+design,description,copper_layers,k_in_W_mK,k_thru_W_mK,max_chip_temp_K,max_chip_temp_C,iterations,heat_generated_half_W,heat_out_outlet_W,energy_imbalance_percent,elements,hand_temp_C,hand_error_percent,notes
+A,bare FR-4,0,0.3,0.3,558.52,285.37,110,1.5,1.499977,0.0016,783479,266.4,-6.7,converged; monitor flat <0.01 K over last ~25 iterations
+B,1 copper layer,1,9.07,0.307,389.41,116.26,110,1.5,1.499976,0.0016,783479,75.0,-35.5,"converged; 1.277 W (85%) leaves through board, 0.223 W (15%) from chip surfaces"
+C,2 copper layers,2,17.83,0.314,371.11,97.96,110,1.5,1.499976,0.0016,783479,60.5,-38.3,"converged; 1.322 W (88%) leaves through board, 0.178 W (12%) from chip surfaces"
+D,4 copper layers,4,35.36,0.329,358.06,84.91,110,1.5,1.499950,0.0033,783479,52.1,-38.6,"converged; meets 85 C by 0.09 C (no margin); 1.355 W (90%) through board, 0.145 W (10%) from chip"
+E,straight rectangular fins on bare board,0,0.3,0.3,368.03,94.88,116,1.5,1.499983,0.0011,957426,,,"converged; 1.234 W (82%) into heat sink, 0.222 W (15%) into board, 0.044 W (3%) from chip sides"
+F,straight triangular fins on bare board,0,0.3,0.3,369.61,96.46,107,1.5,1.499732,0.018,962227,,,"converged; 1.226 W (82%) into heat sink, 0.228 W (15%) into board, 0.045 W (3%) from chip sides"
+G,cylindrical pin fins on bare board,0,0.3,0.3,367.23,94.08,148,1.5,1.500152,0.010,1012872,,,"converged; 1.226 W (82%) into heat sink, 0.225 W (15%) into board, 0.049 W (3%) from chip sides"
+H,conical pin fins on bare board,0,0.3,0.3,384.48,111.33,155,1.5,1.499600,0.027,984919,,,"converged; blunt cones (base r 1.4475 mm, tip r 0.1 mm); growth rate 1.35 and 3.5 mm global size for cell limit; 1.162 W (77%) into heat sink, 0.282 W (19%) into board, 0.056 W (4%) chip sides"
+I,4 copper layers + cylindrical pin fins (best performance),4,35.36,0.329,334.27,61.12,148,1.5,1.500057,0.0038,1012872,,,converged; 56% board / 43% heat sink / 2% chip sides; meets 85 C with 23.9 C margin
+J,1 copper layer + cylindrical pin fins (best cost),1,9.07,0.307,343.96,70.81,148,1.5,1.500089,0.0059,1012872,,,"converged; meets 85 C with 14.2 C margin; 0.811 W (54%) into heat sink, 0.655 W (44%) into board, 0.034 W (2%) chip sides"
