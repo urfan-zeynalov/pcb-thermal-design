@@ -48,7 +48,7 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 **Findings so far**
 - At least 4 copper layers are needed to keep the chip at or below 85 °C, and even then there is no safety margin.
 - Strong diminishing returns: the first layer removes 169 °C, the next three together only 31 °C. Once the board spreads heat well, convection to the air becomes the limit.
-- The hand (annular-fin) model gets less accurate as copper is added (CFD/hand temperature-rise ratio 1.22 → 2.24), because the heat-spreading length grows past the 25 mm distance from the chip to the board's side edges.
+- The hand (annular-fin) model gets less accurate as copper is added (error −6.7% for A, about −38% for B–D), because the heat-spreading length grows towards the 25 mm distance from the chip to the board's side edges.
 - Copper alone reaches the limit only just, which motivates the fin study (Part 2).
 
 ### Part 2: fin shape (bare FR-4 board, equal aluminium volume)
@@ -65,7 +65,7 @@ All four heat sinks hold the same aluminium volume (about 156 mm³ in the half m
 **Findings so far**
 - A 10 mm aluminium heat sink on a bare FR-4 board (E, 94.9 °C) beats a 2-layer copper board without fins (C, 98.0 °C). Fins take the heat straight from the chip into the air: 82% of it goes through the heat sink, so the poor board barely matters.
 - Pin fins (G) perform best. Air flows around every side of each pin and the boundary layer restarts on each one.
-- Tapered fins lose here. The fins are short aluminium and already close to 100% efficient, so tapering removes surface without improving efficiency (F). The wide cone bases also leave gaps of only about 0.4 mm, so the hottest part of each cone sits in nearly still air (H).
+- Tapered fins lose here. The contours show the short aluminium fins are almost uniformly hot, so tapering mainly removes surface (F). The wide cone bases also leave gaps of only about 0.4 mm, so the hottest part of each cone sits in nearly still air (H).
 - No fin alone reaches 85 °C, which motivates the combined design.
 
 Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay within the 1M-cell licence limit; all other designs used 1.2 and 3.0 mm.
@@ -74,13 +74,27 @@ Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay 
 
 | Design | Configuration | Max chip temperature | Margin to 85 °C | Heat into heat sink / board |
 |---|---|---|---|---|
-| I (best performance) | 4 copper layers + pin fins | **61.1 °C** | 23.9 °C | – |
+| I (best performance) | 4 copper layers + pin fins | **61.1 °C** | 23.9 °C | 43% / 56% |
 | J (best cost) | 1 copper layer + pin fins | **70.8 °C** | 14.2 °C | 54% / 44% |
 
 **Findings**
 - Copper alone (D) only just reaches the limit and fins alone (G) miss it. Together they give a real safety margin.
-- The copper and the fins work through two nearly independent heat paths, sideways through the board and up through the heat sink. Adding their thermal conductances predicted I and J to within 0.5 °C before the runs.
+- The copper and the fins work through two separate heat paths, sideways through the board and up through the heat sink.
+- The heat path follows the conductance. With 4 copper layers (I) the board carries most of the heat (56%); with 1 layer (J) the heat sink does (54%). Copper widens the board path; the fins add a second path beside it.
 - Best engineering answer: a small aluminium pin-fin heat sink lets a cheap 1-layer board replace a 4-layer one and still keep a 14 °C margin. The extra three copper layers buy only about 10 °C more.
+
+### Hand calculations (validation)
+
+Part 1 (A–D) is done; Parts 2 and 3 (E–J) are in progress. Method and values: [`analysis/hand_calculations.md`](analysis/hand_calculations.md)
+
+| Design | Hand calculation | Fluent | Error |
+|---|---|---|---|
+| A | 266.4 °C | 285.4 °C | −6.7% |
+| B | 75.0 °C | 116.3 °C | −35.5% |
+| C | 60.5 °C | 98.0 °C | −38.3% |
+| D | 52.1 °C | 84.9 °C | −38.6% |
+
+The hand model (board as a circular fin) gets the trend right but predicts a cooler chip. The gap grows as copper spreads heat towards the real board's edges, which the equal-area circle overstates.
 
 Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
