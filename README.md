@@ -48,7 +48,7 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 **Findings so far**
 - At least 4 copper layers are needed to keep the chip at or below 85 °C, and even then there is no safety margin.
 - Strong diminishing returns: the first layer removes 169 °C, the next three together only 31 °C. Once the board spreads heat well, convection to the air becomes the limit.
-- The hand (annular-fin) model gets less accurate as copper is added (error −6.7% for A, about −38% for B–D), because the heat-spreading length grows towards the 25 mm distance from the chip to the board's side edges.
+- The hand (annular-fin) model gets less accurate as copper is added (error −6.7% for A, −33% to −38% for B–D), because the heat-spreading length grows towards the 25 mm distance from the chip to the board's side edges.
 - Copper alone reaches the limit only just, which motivates the fin study (Part 2).
 
 ### Part 2: fin shape (bare FR-4 board, equal aluminium volume)
@@ -89,10 +89,10 @@ Part 1 (A–D) is done; Parts 2 and 3 (E–J) are in progress. Method and values
 
 | Design | Hand calculation | Fluent | Error |
 |---|---|---|---|
-| A | 266.4 °C | 285.4 °C | −6.7% |
-| B | 75.0 °C | 116.3 °C | −35.5% |
-| C | 60.5 °C | 98.0 °C | −38.3% |
-| D | 52.1 °C | 84.9 °C | −38.6% |
+| A | 266.2 °C | 285.4 °C | −6.7% |
+| B | 72.0 °C | 116.3 °C | −38.1% |
+| C | 61.0 °C | 98.0 °C | −37.8% |
+| D | 56.8 °C | 84.9 °C | −33.1% |
 
 The hand model (board as a circular fin) gets the trend right but predicts a cooler chip. The gap grows as copper spreads heat towards the real board's edges, which the equal-area circle overstates.
 
