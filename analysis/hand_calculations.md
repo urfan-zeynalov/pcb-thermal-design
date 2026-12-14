@@ -63,6 +63,103 @@ Bessel values from Table 17-4:
 - The trend matches Fluent: more copper gives a higher fin efficiency (3.6% → 54%) and a cooler chip, with diminishing returns.
 - The hand model always predicts a cooler chip. The error is small for bare FR-4, where heat stays within a few millimetres of the chip, and grows to −33% to −38% once copper spreads heat further (1/m ≈ 21 mm for B). The equal-area circle then overstates the usable board: the real board is a rectangle with only 25 mm to its side edges, the chip is off-centre (35 mm from the front edge, 45 mm from the back), and the board upstream of the chip pre-heats the air.
 
-## Parts 2 and 3 (E–J)
+## Part 2: fin geometries (E–H)
 
-In progress.
+With a heat sink on the chip, the chip loses heat through three parallel paths: up into the aluminium heat sink, down into the bare FR-4 board, and out of its four side faces (the top is covered by the heat-sink base).
+
+### Assumptions
+
+As in Part 1, plus: the heat-sink base is at the chip temperature; one average h on each fin; each pin is treated as an isolated cylinder in the free stream; the conical pins are treated as sharp cones (the real tip is 0.2 mm blunt).
+
+### Paths shared by all fin designs
+
+- Board: bare FR-4, the same as Design A: R_board = 171.3 K/W
+- Chip sides: A_sides = 4 × (10 × 1 mm) = 4.0×10⁻⁵ m², R_sides = 1/(47.15 × 4.0×10⁻⁵) = 530.2 K/W
+- Heat-sink base: top 1.0×10⁻⁴ m² minus the fin footprints, plus four sides 4.0×10⁻⁵ m²
+
+### Method
+
+- ε = η·A_fin/A_b
+- R_hs = 1/(h_base·A_unfin + η·h_fin·A_fin), h_base = 47.15 W/m²·K
+- 1/R_total = 1/R_hs + 1/R_board + 1/R_sides, T_chip = 25 °C + 3 W × R_total
+- Plate fins (E, F), 10 mm long in the flow: h = 47.15 W/m²·K
+- Pins (G, H): Churchill–Bernstein (Section 19-4), Nu = 0.3 + 0.62 Re^½ Pr^⅓ / [1 + (0.4/Pr)^⅔]^¼ · [1 + (Re/282,000)^⅝]^⅘
+- Fin efficiency (Table 17-3, aluminium k = 237 W/m·K, L = 10 mm):
+  - Rectangular: m = √(2h/kt), L_c = L + t/2, η = tanh(mL_c)/(mL_c)
+  - Triangular: m = √(2h/kt), η = (1/mL)·I₁(2mL)/I₀(2mL)
+  - Pin: m = √(4h/kD), L_c = L + D/4, η = tanh(mL_c)/(mL_c)
+  - Conical pin: m = √(4h/kD), η = (2/mL)·I₂(2mL)/I₁(2mL), I₂(x) = I₀(x) − (2/x)·I₁(x)
+
+### Design E (3 rectangular fins, t = 0.71 mm)
+
+- h = 47.15 W/m²·K
+- m = √(2 × 47.15 / (237 × 0.00071)) = 23.67 m⁻¹, L_c = 0.01035 m, m·L_c = 0.245
+- tanh(0.245) = 0.2402, η = 0.980
+- A_fin = 3 × 2 × 0.01 × 0.01035 = 6.21×10⁻⁴ m², A_b = 2.13×10⁻⁵ m², A_unfin = 1.187×10⁻⁴ m²
+- ε = 28.6
+- R_hs = 1/(0.005597 + 0.028695) = 29.16 K/W
+- 1/R_total = 0.034294 + 0.005838 + 0.001886 = 0.042018, R_total = 23.80 K/W
+- T_chip = 96.4 °C (Fluent 94.9 °C, error +1.6%)
+- Heat split: heat sink 82%, board 14%, chip sides 4% (Fluent 82/15/3)
+
+### Design F (3 triangular fins, base t = 1.41 mm)
+
+- h = 47.15 W/m²·K
+- m = 16.80 m⁻¹, m·L = 0.1680, x = 2mL = 0.3360
+- Table 17-4, rows 0.2 and 0.4, f = 0.6799: e⁻ˣI₀ = 0.7389, I₀ = 0.7389 × e^0.336 = 1.0339; e⁻ˣI₁ = 0.1194, I₁ = 0.1670
+- η = 0.1670 / (0.1680 × 1.0339) = 0.962
+- Slant length 0.010025 m, A_fin = 6.015×10⁻⁴ m², A_b = 4.23×10⁻⁵ m², A_unfin = 9.77×10⁻⁵ m²
+- ε = 13.7
+- R_hs = 1/(0.004607 + 0.027271) = 31.37 K/W
+- 1/R_total = 0.031878 + 0.005838 + 0.001886 = 0.039602, R_total = 25.25 K/W
+- T_chip = 100.8 °C (Fluent 96.5 °C, error +4.5%)
+
+### Design G (9 cylindrical pins, D = 1.73 mm)
+
+- Re = 152.5, Nu = 6.394, h = 98.38 W/m²·K
+- m = 30.98 m⁻¹, L_c = 0.010433 m, m·L_c = 0.3232
+- tanh(0.3232) = 0.3124, η = 0.967
+- A_fin = 9π × 0.00173 × 0.010433 = 5.103×10⁻⁴ m², A_b = 2.116×10⁻⁵ m², A_unfin = 1.188×10⁻⁴ m²
+- ε = 23.3
+- R_hs = 1/(0.005604 + 0.048526) = 18.47 K/W
+- 1/R_total = 0.054142 + 0.005838 + 0.001886 = 0.061866, R_total = 16.17 K/W
+- T_chip = 73.5 °C (Fluent 94.1 °C, error −21.9%)
+
+### Design H (9 conical pins, base D = 2.895 mm)
+
+- h at the mean diameter 1.4475 mm: Re = 127.6, Nu = 5.870, h = 107.95 W/m²·K
+- m = 25.09 m⁻¹, m·L = 0.2509, x = 2mL = 0.5017
+- I₂ = I₀ − (2/x)·I₁ subtracts two nearly equal numbers, so the ~1% interpolation error of Table 17-4 gives η > 1. The power series is used instead (exact to four digits for small x). q = (x/2)² = 0.062931:
+  - I₁ = (x/2)(1 + q/2 + q²/12) = 0.25884
+  - I₂ = (q/2)(1 + q/3 + q²/24) = 0.032131
+- η = 2 × 0.032131 / (0.25086 × 0.25884) = 0.990
+- Slant height 0.010104 m, A_fin = 4.135×10⁻⁴ m², A_b = 5.924×10⁻⁵ m², A_unfin = 8.076×10⁻⁵ m²
+- ε = 6.9
+- R_hs = 1/(0.003808 + 0.044178) = 20.84 K/W
+- 1/R_total = 0.047985 + 0.005838 + 0.001886 = 0.055709, R_total = 17.95 K/W
+- T_chip = 78.9 °C (Fluent 111.3 °C, error −29.1%)
+
+### Summary of Part 2
+
+| Design | Fin shape | h (W/m²·K) | η | ε | A_fin (m²) | R_hs (K/W) | R_total (K/W) | T hand (°C) | T Fluent (°C) | Error |
+|---|---|---|---|---|---|---|---|---|---|---|
+| E | Rectangular | 47.15 | 0.980 | 28.6 | 6.21×10⁻⁴ | 29.16 | 23.80 | 96.4 | 94.9 | +1.6% |
+| F | Triangular | 47.15 | 0.962 | 13.7 | 6.015×10⁻⁴ | 31.37 | 25.25 | 100.8 | 96.5 | +4.5% |
+| G | Cylindrical pins | 98.38 | 0.967 | 23.3 | 5.103×10⁻⁴ | 18.47 | 16.17 | 73.5 | 94.1 | −21.9% |
+| H | Conical pins | 107.95 | 0.990 | 6.9 | 4.135×10⁻⁴ | 20.84 | 17.95 | 78.9 | 111.3 | −29.1% |
+
+## Part 3: combined designs (I, J)
+
+Same three parallel paths, with the pin-fin heat sink of G and the copper board of D (I) or B (J).
+
+| Design | R_hs (K/W) | R_board (K/W) | R_sides (K/W) | R_total (K/W) | T hand (°C) | T Fluent (°C) | Error | Heat split board / heat sink / sides (hand) | Fluent |
+|---|---|---|---|---|---|---|---|---|---|
+| I | 18.47 | 11.41 | 530.2 | 6.961 | 45.9 | 61.1 | −24.9% | 61 / 38 / 1% | 56 / 43 / 2% |
+| J | 18.47 | 17.49 | 530.2 | 8.834 | 51.5 | 70.8 | −27.3% | 51 / 48 / 2% | 44 / 54 / 2% |
+
+## Discussion (E–J)
+
+- Plate fins (E, F) are within 5% of Fluent: flat-plate h and fin theory describe them well, and with a heat sink most heat bypasses the board, so the board-shape error of B–D barely matters.
+- Pin fins (G, H) come out 22–29% too cool. Churchill–Bernstein assumes an isolated cylinder in undisturbed air, but in the 3 × 3 array the gaps are narrow (1.6 mm for G, 0.43 mm at the cone bases for H), so air bypasses the block and the back rows sit in the wake of the front rows.
+- I and J inherit the errors of both the copper-board and pin-fin models, but the hand method reproduces every trend and the heat split.
+- Overall, the hand calculations are accurate (within 7%) where the textbook geometry matches the real shape (A, E, F) and less accurate where it does not.
