@@ -85,7 +85,7 @@ Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay 
 
 ### Hand calculations (validation)
 
-Part 1 (A–D) is done; Parts 2 and 3 (E–J) are in progress. Method and values: [`analysis/hand_calculations.md`](analysis/hand_calculations.md)
+All ten designs are checked. Method and values: [`analysis/hand_calculations.md`](analysis/hand_calculations.md)
 
 | Design | Hand calculation | Fluent | Error |
 |---|---|---|---|
@@ -93,8 +93,14 @@ Part 1 (A–D) is done; Parts 2 and 3 (E–J) are in progress. Method and values
 | B | 72.0 °C | 116.3 °C | −38.1% |
 | C | 61.0 °C | 98.0 °C | −37.8% |
 | D | 56.8 °C | 84.9 °C | −33.1% |
+| E | 96.4 °C | 94.9 °C | +1.6% |
+| F | 100.8 °C | 96.5 °C | +4.5% |
+| G | 73.5 °C | 94.1 °C | −21.9% |
+| H | 78.9 °C | 111.3 °C | −29.1% |
+| I | 45.9 °C | 61.1 °C | −24.9% |
+| J | 51.5 °C | 70.8 °C | −27.3% |
 
-The hand model (board as a circular fin) gets the trend right but predicts a cooler chip. The gap grows as copper spreads heat towards the real board's edges, which the equal-area circle overstates.
+The hand calculations get every trend right. They are within 7% where the textbook geometry matches the real shape (A, E, F). The board model (a circular fin) overstates how far copper can spread heat on the real rectangular board (B–D), and the pin-fin model (isolated cylinders) misses the air bypassing the dense pin array (G, H); I and J inherit both.
 
 Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
