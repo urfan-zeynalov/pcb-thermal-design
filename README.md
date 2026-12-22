@@ -43,6 +43,15 @@ Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall,
 | C | 2 | 98.0 °C | −18.3 °C | Fails (+13.0 °C) | 88% |
 | D | 4 | 84.9 °C | −13.1 °C | Meets by 0.09 °C | 90% |
 
+
+| Design A | Design B |
+| --- | --- |
+| ![Design A](figures/design-a.webp) | ![Design B](figures/design-b.webp) |
+
+| Design C | Design D |
+| --- | --- |
+| ![Design C](figures/design-c.webp) | ![Design D](figures/design-d.webp) |
+
 All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-balance errors of 0.0016–0.0033%.
 
 **Findings so far**
@@ -60,6 +69,15 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 | F | Straight triangular | 96.5 °C | Fails (+11.5 °C) | 82% |
 | H | Conical pins | 111.3 °C | Fails (+26.3 °C) | 77% |
 
+
+| Design G | Design E |
+| --- | --- |
+| ![Design G](figures/design-g.webp) | ![Design E](figures/design-e.webp) |
+
+| Design F | Design H |
+| --- | --- |
+| ![Design F](figures/design-f.webp) | ![Design H](figures/design-h.webp) |
+
 All four heat sinks hold the same aluminium volume (about 156 mm³ in the half model). Energy-balance errors are 0.001–0.03%.
 
 **Findings so far**
@@ -76,6 +94,11 @@ Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay 
 |---|---|---|---|---|
 | I (best performance) | 4 copper layers + pin fins | **61.1 °C** | 23.9 °C | 43% / 56% |
 | J (best cost) | 1 copper layer + pin fins | **70.8 °C** | 14.2 °C | 54% / 44% |
+
+
+| Design I | Design J |
+| --- | --- |
+| ![Design I](figures/design-i.webp) | ![Design J](figures/design-j.webp) |
 
 **Findings**
 - Copper alone (D) only just reaches the limit and fins alone (G) miss it. Together they give a real safety margin.
@@ -107,12 +130,11 @@ Full numbers: [`analysis/results.csv`](analysis/results.csv)
 ## Repository layout
 
 ```
-docs/       report, poster, problem statement
-analysis/   hand calculations and plotting scripts, results table
-figures/    images used in this README
+analysis/   hand calculations and results table
+figures/    temperature contours of designs A–J
 fluent/     geometry and solver setup notes (case/data files not stored)
 ```
 
 ## Tools
 
-ANSYS Student (Fluent, Meshing, DesignModeler/SpaceClaim), Python
+ANSYS Student (Fluent, Meshing, DesignModeler/SpaceClaim), hand calculations
