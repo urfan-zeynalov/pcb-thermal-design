@@ -1,0 +1,5 @@
+mesh,global_size_mm,board_size_mm,chip_size_mm,elements,min_orthogonal_quality,max_chip_temp_K,max_chip_temp_C,iterations
+coarse,5.0,0.90,0.45,270258,0.109,366.27,93.12,182
+medium,4.0,0.70,0.35,423871,0.137,366.31,93.16,136
+baseline,3.0,0.50,0.25,783479,0.10,358.06,84.91,110
+fine,2.7,0.42,0.21,1039935,0.067,354.58,81.43,102

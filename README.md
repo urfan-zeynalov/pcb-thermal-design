@@ -1,6 +1,10 @@
 # Cooling a Motor-Driver Chip Through Its PCB: How Many Copper Layers, and Which Fin Shape?
 
-> 🚧 Work in progress: MENG3501 (Thermal-Fluid Sciences) final project, ADA University, Fall 2026. Fin study added at the request of the course instructor.
+> MENG3501 (Thermodynamics and Heat Transfer) final project, ADA University, Fall 2026. Simulations, analysis and documentation by Urfan Zeynalov. Simulations and hand calculations are complete; the report and poster are in progress.
+
+**Result:** a bare board lets the chip reach 285 °C. Four copper layers plus a small pin-fin heat sink bring it down to 61 °C, and one copper layer plus the same heat sink gives 71 °C, against a limit of 85 °C.
+
+![Maximum chip temperature of all ten designs](figures/max_chip_temperature.png)
 
 A 3 W motor-driver chip has no heat sink of its own. It sends its heat into the printed circuit board, which spreads it and loses it to an air stream on both faces. This project uses ANSYS Fluent to answer three questions, and checks every Fluent result against hand calculations:
 
@@ -43,7 +47,6 @@ Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall,
 | C | 2 | 98.0 °C | −18.3 °C | Fails (+13.0 °C) | 88% |
 | D | 4 | 84.9 °C | −13.1 °C | Meets by 0.09 °C | 90% |
 
-
 | Design A | Design B |
 | --- | --- |
 | ![Design A](figures/design-a.webp) | ![Design B](figures/design-b.webp) |
@@ -60,6 +63,8 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 - The hand (annular-fin) model gets less accurate as copper is added (error −6.7% for A, −33% to −38% for B–D), because the heat-spreading length grows towards the 25 mm distance from the chip to the board's side edges.
 - Copper alone reaches the limit only just, which motivates the fin study (Part 2).
 
+Temperatures in K; each panel has its own color scale, here and below.
+
 ### Part 2: fin shape (bare FR-4 board, equal aluminium volume)
 
 | Design | Fin shape | Max chip temperature | 85 °C limit | Heat into heat sink |
@@ -68,7 +73,6 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 | E | Straight rectangular | 94.9 °C | Fails (+9.9 °C) | 82% |
 | F | Straight triangular | 96.5 °C | Fails (+11.5 °C) | 82% |
 | H | Conical pins | 111.3 °C | Fails (+26.3 °C) | 77% |
-
 
 | Design G | Design E |
 | --- | --- |
@@ -82,7 +86,7 @@ All four heat sinks hold the same aluminium volume (about 156 mm³ in the half m
 
 **Findings so far**
 - A 10 mm aluminium heat sink on a bare FR-4 board (E, 94.9 °C) beats a 2-layer copper board without fins (C, 98.0 °C). Fins take the heat straight from the chip into the air: 82% of it goes through the heat sink, so the poor board barely matters.
-- Pin fins (G) perform best. Air flows around every side of each pin and the boundary layer restarts on each one.
+- Pin fins (G) come out best, but only 0.8 °C ahead of E, which is less than the mesh sensitivity below. Air flows around every side of each pin and the boundary layer restarts on each one.
 - Tapered fins lose here. The contours show the short aluminium fins are almost uniformly hot, so tapering mainly removes surface (F). The wide cone bases also leave gaps of only about 0.4 mm, so the hottest part of each cone sits in nearly still air (H).
 - No fin alone reaches 85 °C, which motivates the combined design.
 
@@ -95,7 +99,6 @@ Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay 
 | I (best performance) | 4 copper layers + pin fins | **61.1 °C** | 23.9 °C | 43% / 56% |
 | J (best cost) | 1 copper layer + pin fins | **70.8 °C** | 14.2 °C | 54% / 44% |
 
-
 | Design I | Design J |
 | --- | --- |
 | ![Design I](figures/design-i.webp) | ![Design J](figures/design-j.webp) |
@@ -105,6 +108,19 @@ Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay 
 - The copper and the fins work through two separate heat paths, sideways through the board and up through the heat sink.
 - The heat path follows the conductance. With 4 copper layers (I) the board carries most of the heat (56%); with 1 layer (J) the heat sink does (54%). Copper widens the board path; the fins add a second path beside it.
 - Best engineering answer: a small aluminium pin-fin heat sink lets a cheap 1-layer board replace a 4-layer one and still keep a 14 °C margin. The extra three copper layers buy only about 10 °C more.
+
+### Mesh independence
+
+Design D was solved on four meshes. Details: [`analysis/mesh_independence.md`](analysis/mesh_independence.md)
+
+| Mesh | Elements | Max chip temperature |
+|---|---|---|
+| Coarse | 270,258 | 93.1 °C |
+| Medium | 423,871 | 93.2 °C |
+| Baseline (used for A–J) | 783,479 | 84.9 °C |
+| Fine | 1,039,935 | 81.4 °C |
+
+The result is not fully mesh independent: refining from baseline to fine, the most the Student licence allows, still lowers the temperature by 3.5 °C. For Design D the baseline is on the safe side. Differences of only a few degrees between designs, such as E, F and G, should be read as tentative.
 
 ### Hand calculations (validation)
 
@@ -127,14 +143,22 @@ The hand calculations get every trend right. They are within 7% where the textbo
 
 Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
+## Limitations
+
+- Copper planes are modelled as an equivalent board conductivity, so traces, vias and gaps are ignored
+- No contact resistance between chip, board and heat sink; no radiation; constant air properties
+- One airflow only (1.5 m/s), and no physical test yet
+
 ## Repository layout
 
 ```
-analysis/   hand calculations and results table
-figures/    temperature contours of designs A–J
-fluent/     geometry and solver setup notes (case/data files not stored)
+analysis/   results tables, hand calculations, mesh study, plotting script
+figures/    temperature contours, charts and convergence plots
+fluent/     geometry, mesh and solver setup notes (case/data files not stored)
 ```
+
+Redraw the two charts from the CSV files with `python analysis/plot_results.py` (needs matplotlib).
 
 ## Tools
 
-ANSYS Student (Fluent, Meshing, DesignModeler/SpaceClaim), hand calculations
+ANSYS Student 2027 R1 (DesignModeler, Meshing, Fluent), Python, hand calculations
