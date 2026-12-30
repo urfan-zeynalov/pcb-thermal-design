@@ -36,6 +36,24 @@ Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall,
 - **Copper layers:** not meshed (35 µm is too thin); smeared into an orthotropic board conductivity, with in-plane layers in parallel and through-plane layers in series
 - **Hand calculations:** layer conductivities, laminar flat-plate h (with a separate h for the chip and fins, which start their own boundary layer), board and fin efficiency, chip-to-air thermal resistance, heat per unit fin volume, boundary-layer thickness
 
+## Mesh
+
+Tetrahedral air mesh with finer sizing on the board and chip and inflation layers on the solid surfaces. Each view is cut through the middle of the chip.
+
+| Whole domain (Design D, 783,479 elements) | Close-up of the chip and board (Design D) |
+| --- | --- |
+| ![Design D mesh, whole domain](figures/mesh/design-d-iso.webp) | ![Design D mesh, close-up](figures/mesh/design-d-close.webp) |
+
+| Design E, rectangular fins | Design F, triangular fins |
+| --- | --- |
+| ![Design E mesh](figures/mesh/design-e-close.webp) | ![Design F mesh](figures/mesh/design-f-close.webp) |
+
+| Design G, cylindrical pins | Design H, conical pins |
+| --- | --- |
+| ![Design G mesh](figures/mesh/design-g-close.webp) | ![Design H mesh](figures/mesh/design-h-close.webp) |
+
+Whole-domain and close-up views of all ten designs and the four mesh-study meshes: [`figures/mesh/`](figures/mesh/)
+
 ## Results
 
 ### Part 1: copper layers (complete)
@@ -120,6 +138,14 @@ Design D was solved on four meshes. Details: [`analysis/mesh_independence.md`](a
 | Baseline (used for A–J) | 783,479 | 84.9 °C |
 | Fine | 1,039,935 | 81.4 °C |
 
+| Coarse | Medium |
+| --- | --- |
+| ![Coarse mesh close-up](figures/mesh/mesh-study-coarse-close.webp) | ![Medium mesh close-up](figures/mesh/mesh-study-medium-close.webp) |
+
+| Baseline | Fine |
+| --- | --- |
+| ![Baseline mesh close-up](figures/mesh/design-d-close.webp) | ![Fine mesh close-up](figures/mesh/mesh-study-fine-close.webp) |
+
 The result is not fully mesh independent: refining from baseline to fine, the most the Student licence allows, still lowers the temperature by 3.5 °C. For Design D the baseline is on the safe side. Differences of only a few degrees between designs, such as E, F and G, should be read as tentative.
 
 ### Hand calculations (validation)
@@ -153,7 +179,7 @@ Full numbers: [`analysis/results.csv`](analysis/results.csv)
 
 ```
 analysis/   results tables, hand calculations, mesh study, plotting script
-figures/    temperature contours, charts and convergence plots
+figures/    temperature contours, mesh views, charts and convergence plots
 fluent/     geometry, mesh and solver setup notes (case/data files not stored)
 ```
 
