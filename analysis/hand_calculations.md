@@ -65,7 +65,7 @@ Bessel values from Table 17-4:
 
 ## Part 2: fin geometries (E–H)
 
-With a heat sink on the chip, the chip loses heat through three parallel paths: up into the aluminium heat sink, down into the bare FR-4 board, and out of its four side faces (the top is covered by the heat-sink base).
+With a heat sink on the chip, the chip loses heat through three parallel paths: up into the aluminum heat sink, down into the bare FR-4 board, and out of its four side faces (the top is covered by the heat-sink base).
 
 ### Assumptions
 
@@ -84,7 +84,7 @@ As in Part 1, plus: the heat-sink base is at the chip temperature; one average h
 - 1/R_total = 1/R_hs + 1/R_board + 1/R_sides, T_chip = 25 °C + 3 W × R_total
 - Plate fins (E, F), 10 mm long in the flow: h = 47.15 W/m²·K
 - Pins (G, H): Churchill–Bernstein (Section 19-4), Nu = 0.3 + 0.62 Re^½ Pr^⅓ / [1 + (0.4/Pr)^⅔]^¼ · [1 + (Re/282,000)^⅝]^⅘
-- Fin efficiency (Table 17-3, aluminium k = 237 W/m·K, L = 10 mm):
+- Fin efficiency (Table 17-3, aluminum k = 237 W/m·K, L = 10 mm):
   - Rectangular: m = √(2h/kt), L_c = L + t/2, η = tanh(mL_c)/(mL_c)
   - Triangular: m = √(2h/kt), η = (1/mL)·I₁(2mL)/I₀(2mL)
   - Pin: m = √(4h/kD), L_c = L + D/4, η = tanh(mL_c)/(mL_c)

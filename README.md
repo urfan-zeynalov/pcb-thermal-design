@@ -27,14 +27,14 @@ A 3 W motor-driver chip has no heat sink of its own. It sends its heat into the 
 | I | Combined (best performance) | 4 copper layers + pin fins (G) |
 | J | Combined (best cost) | 1 copper layer + pin fins (G) |
 
-Fins E–H sit on a 10 × 10 × 1 mm aluminium base on the chip, are 10 mm tall, and all use the same total fin volume (about 212 mm³).
+Fins E–H sit on a 10 × 10 × 1 mm aluminum base on the chip, are 10 mm tall, and all hold the same volume of aluminum (about 312 mm³).
 
 ## Method
 
-- **Geometry:** 10 × 10 × 1 mm silicon chip (3 W) on an 80 × 60 × 1.6 mm board, in a 250 × 100 × 50 mm air duct; half model with a symmetry plane
+- **Geometry:** 10 × 10 × 1 mm silicon chip (3 W) on an 80 × 60 × 1.6 mm board, in a 250 × 50 × 100 mm air duct (length × height × width); half model with a symmetry plane
 - **CFD:** ANSYS Fluent, 3D, steady, laminar, conjugate heat transfer; air at 1.5 m/s and 25 °C
 - **Copper layers:** not meshed (35 µm is too thin); smeared into an orthotropic board conductivity, with in-plane layers in parallel and through-plane layers in series
-- **Hand calculations:** layer conductivities, laminar flat-plate h (with a separate h for the chip and fins, which start their own boundary layer), board and fin efficiency, chip-to-air thermal resistance, heat per unit fin volume, boundary-layer thickness
+- **Hand calculations:** layer conductivities, laminar flat-plate h (with a separate h for the chip and fins, which start their own boundary layer), board and fin efficiency, chip-to-air thermal resistance
 
 ## Mesh
 
@@ -83,7 +83,7 @@ All runs converged in 110 iterations on the same 783,479-cell mesh, with energy-
 
 Temperatures in K; each panel has its own color scale, here and below.
 
-### Part 2: fin shape (bare FR-4 board, equal aluminium volume)
+### Part 2: fin shape (bare FR-4 board, equal aluminum volume)
 
 | Design | Fin shape | Max chip temperature | 85 °C limit | Heat into heat sink |
 |---|---|---|---|---|
@@ -100,12 +100,12 @@ Temperatures in K; each panel has its own color scale, here and below.
 | --- | --- |
 | ![Design F](figures/design-f.webp) | ![Design H](figures/design-h.webp) |
 
-All four heat sinks hold the same aluminium volume (about 156 mm³ in the half model). Energy-balance errors are 0.001–0.03%.
+All four heat sinks hold the same aluminum volume (about 156 mm³ in the half model). Energy-balance errors are 0.001–0.03%.
 
 **Findings so far**
-- A 10 mm aluminium heat sink on a bare FR-4 board (E, 94.9 °C) beats a 2-layer copper board without fins (C, 98.0 °C). Fins take the heat straight from the chip into the air: 82% of it goes through the heat sink, so the poor board barely matters.
+- A 10 mm aluminum heat sink on a bare FR-4 board (E, 94.9 °C) beats a 2-layer copper board without fins (C, 98.0 °C). Fins take the heat straight from the chip into the air: 82% of it goes through the heat sink, so the poor board barely matters.
 - Pin fins (G) come out best, but only 0.8 °C ahead of E, which is less than the mesh sensitivity below. Air flows around every side of each pin and the boundary layer restarts on each one.
-- Tapered fins lose here. The contours show the short aluminium fins are almost uniformly hot, so tapering mainly removes surface (F). The wide cone bases also leave gaps of only about 0.4 mm, so the hottest part of each cone sits in nearly still air (H).
+- Tapered fins lose here. The contours show the short aluminum fins are almost uniformly hot, so tapering mainly removes surface (F). The wide cone bases also leave gaps of only about 0.4 mm, so the hottest part of each cone sits in nearly still air (H).
 - No fin alone reaches 85 °C, which motivates the combined design.
 
 Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay within the 1M-cell licence limit; all other designs used 1.2 and 3.0 mm.
@@ -125,7 +125,7 @@ Mesh note: Design H used a growth rate of 1.35 and a 3.5 mm global size to stay 
 - Copper alone (D) only just reaches the limit and fins alone (G) miss it. Together they give a real safety margin.
 - The copper and the fins work through two separate heat paths, sideways through the board and up through the heat sink.
 - The heat path follows the conductance. With 4 copper layers (I) the board carries most of the heat (56%); with 1 layer (J) the heat sink does (54%). Copper widens the board path; the fins add a second path beside it.
-- Best engineering answer: a small aluminium pin-fin heat sink lets a cheap 1-layer board replace a 4-layer one and still keep a 14 °C margin. The extra three copper layers buy only about 10 °C more.
+- Best engineering answer: a small aluminum pin-fin heat sink lets a cheap 1-layer board replace a 4-layer one and still keep a 14 °C margin. The extra three copper layers buy only about 10 °C more.
 
 ### Mesh independence
 
