@@ -1,6 +1,6 @@
 # Cooling a Motor-Driver Chip Through Its PCB: How Many Copper Layers, and Which Fin Shape?
 
-> MENG3501 (Thermodynamics and Heat Transfer) final project, ADA University, Fall 2026. Simulations, analysis and documentation by Urfan Zeynalov. Simulations and hand calculations are complete; the report and poster are in progress.
+> MENG3501 (Thermodynamics and Heat Transfer) final project, ADA University, Fall 2026. Simulations, analysis and documentation by Urfan Zeynalov. Simulations, hand calculations, report and poster are complete: [report](docs/MENG3501_G5_P13_Report.pdf) · [poster](docs/MENG3501_G5_P13_Poster.pdf).
 
 **Result:** a bare board lets the chip reach 285 °C. Four copper layers plus a small pin-fin heat sink bring it down to 61 °C, and one copper layer plus the same heat sink gives 71 °C, against a limit of 85 °C.
 
@@ -178,6 +178,7 @@ Full numbers: [`analysis/results.csv`](analysis/results.csv)
 ## Repository layout
 
 ```
+docs/       final report and A1 poster (PDF)
 analysis/   results tables, hand calculations, mesh study, plotting script
 figures/    temperature contours, mesh views, charts and convergence plots
 fluent/     geometry, mesh and solver setup notes (case/data files not stored)
